@@ -38,15 +38,20 @@ function sakral_media_social_links() {
 function sakral_media_public_footer() {
 	$links   = sakral_media_social_links();
 	$names   = array( 'facebook' => 'Facebook', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'tiktok' => 'TikTok', 'whatsapp' => 'WhatsApp' );
-	$contact = apply_filters( 'sakral_media_footer_contact', array( 'email' => '', 'whatsapp' => '6289669146508', 'address' => 'Muara Bungo, Jambi' ) );
+	$contact = apply_filters( 'sakral_media_footer_contact', array( 'email' => '', 'whatsapp' => '6212345678', 'address' => 'Muara Bungo, Jambi' ) );
 	$about   = get_page_by_path( 'tentang-kami' );
+	$team_url = get_post_type_archive_link( 'sakral_member' ) ?: home_url( '/tim-redaksi/' );
 	$info_location = has_nav_menu( 'footer-info' ) ? 'footer-info' : ( has_nav_menu( 'footer' ) ? 'footer' : '' );
 	$locations = get_nav_menu_locations();
 	$info_items = $info_location && ! empty( $locations[ $info_location ] ) ? wp_get_nav_menu_items( $locations[ $info_location ] ) : array();
 	$about_in_menu = false;
+	$team_in_menu  = false;
 	foreach ( $info_items ? $info_items : array() as $item ) {
 		if ( $about && ( ( 'post_type' === $item->type && (int) $item->object_id === (int) $about->ID ) || untrailingslashit( $item->url ) === untrailingslashit( get_permalink( $about ) ) ) ) {
 			$about_in_menu = true;
+		}
+		if ( untrailingslashit( $item->url ) === untrailingslashit( $team_url ) ) {
+			$team_in_menu = true;
 		}
 	}
 	?>
@@ -90,6 +95,9 @@ function sakral_media_public_footer() {
 					<?php if ( $about && 'publish' === $about->post_status && ! $about_in_menu ) : ?>
 						<ul class="sm-footer-links"><li><a href="<?php echo esc_url( get_permalink( $about ) ); ?>"><?php esc_html_e( 'Tentang Kami', 'sakral-media' ); ?></a></li></ul>
 					<?php endif; ?>
+					<?php if ( ! $team_in_menu ) : ?>
+						<ul class="sm-footer-links"><li><a href="<?php echo esc_url( $team_url ); ?>"><?php esc_html_e( 'Tim Redaksi', 'sakral-media' ); ?></a></li></ul>
+					<?php endif; ?>
 				<?php else : ?>
 					<ul class="sm-footer-links">
 						<?php foreach ( array( 'tentang-kami' => 'Tentang Kami', 'redaksi' => 'Redaksi', 'kontak' => 'Kontak', 'pedoman-media-siber' => 'Pedoman Media Siber' ) as $slug => $label ) : ?>
@@ -98,6 +106,7 @@ function sakral_media_public_footer() {
 								<li><a href="<?php echo esc_url( get_permalink( $page ) ); ?>"><?php echo esc_html( $label ); ?></a></li>
 							<?php endif; ?>
 						<?php endforeach; ?>
+						<li><a href="<?php echo esc_url( $team_url ); ?>"><?php esc_html_e( 'Tim Redaksi', 'sakral-media' ); ?></a></li>
 					</ul>
 				<?php endif; ?>
 			</nav>

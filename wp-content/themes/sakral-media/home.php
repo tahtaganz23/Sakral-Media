@@ -74,7 +74,10 @@ get_header();
 			<div class="sm-news-section-heading">
 				<h2><?php echo esc_html( $block['category']->name ); ?></h2>
 				<?php if ( ! is_wp_error( $category_url ) ) : ?>
-					<a href="<?php echo esc_url( $category_url ); ?>"><?php esc_html_e( 'Lihat semua', 'sakral-media' ); ?></a>
+					<a class="sm-news-more" href="<?php echo esc_url( $category_url ); ?>">
+						<?php esc_html_e( 'Lihat semua', 'sakral-media' ); ?>
+						<span aria-hidden="true">→</span>
+					</a>
 				<?php endif; ?>
 			</div>
 			<div class="sm-news-grid">

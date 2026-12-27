@@ -61,6 +61,12 @@ function sakral_media_enqueue_public_style() {
 }
 add_action( 'wp_enqueue_scripts', 'sakral_media_enqueue_public_style', 100 );
 
+/** Gunakan logo Sakral Media sebagai site icon di tab browser. */
+function sakral_media_custom_site_icon_url( $url, $size, $blog_id ) {
+	return get_stylesheet_directory_uri() . '/assets/images/sakral-media-site-icon.png';
+}
+add_filter( 'get_site_icon_url', 'sakral_media_custom_site_icon_url', 10, 3 );
+
 /** Gunakan footer publik sederhana sesuai referensi. */
 function sakral_media_setup_public_footer() {
 	remove_action( 'generate_footer', 'sakral_media_render_footer_columns', 5 );

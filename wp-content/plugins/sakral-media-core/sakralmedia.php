@@ -56,6 +56,7 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/login-security.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/legacy-navigation.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/about-page.php';
 require_once plugin_dir_path( __FILE__ ) . 'includes/team.php';
+require_once plugin_dir_path( __FILE__ ) . 'includes/public-search.php';
 
 /**
  * Mendaftarkan meta box pilihan Headline Beranda khusus Editor dan Admin.

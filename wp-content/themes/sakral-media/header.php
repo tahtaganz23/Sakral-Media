@@ -16,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="sm-public-header-inner">
 		<a class="sm-public-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">Sakral<span> Media</span></a>
 		<span class="sm-public-date"><?php echo esc_html( wp_date( 'l, j F Y' ) . ' · Muara Bungo, Jambi' ); ?></span>
-		<form class="sm-public-search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+		<form class="sm-public-search sm-public-search-desktop" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
 			<label class="screen-reader-text" for="sm-public-search"><?php esc_html_e( 'Cari berita', 'sakral-media' ); ?></label>
 			<input id="sm-public-search" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Cari berita', 'sakral-media' ); ?>">
 			<button type="submit" aria-label="<?php esc_attr_e( 'Cari berita', 'sakral-media' ); ?>">
@@ -28,10 +28,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 	</div>
 </header>
 <nav class="sm-public-nav" aria-label="<?php esc_attr_e( 'Kanal berita', 'sakral-media' ); ?>">
-	<button class="sm-menu-toggle" type="button" aria-expanded="false" aria-controls="sm-public-menu" hidden>
-		<span class="sm-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
-		<?php esc_html_e( 'Menu', 'sakral-media' ); ?>
-	</button>
+	<div class="sm-mobile-tools">
+		<button class="sm-menu-toggle" type="button" aria-expanded="false" aria-controls="sm-public-menu" hidden>
+			<span class="sm-menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+			<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'sakral-media' ); ?></span>
+		</button>
+		<button class="sm-search-toggle" type="button" aria-expanded="false" aria-controls="sm-public-search-mobile" aria-label="<?php esc_attr_e( 'Buka pencarian', 'sakral-media' ); ?>" hidden>
+			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+				<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>
+			</svg>
+		</button>
+		<form id="sm-public-search-mobile" class="sm-public-search sm-public-search-mobile" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+			<label class="screen-reader-text" for="sm-public-search-mobile-input"><?php esc_html_e( 'Cari berita', 'sakral-media' ); ?></label>
+			<input id="sm-public-search-mobile-input" type="search" name="s" value="<?php echo esc_attr( get_search_query() ); ?>" placeholder="<?php esc_attr_e( 'Cari berita', 'sakral-media' ); ?>">
+			<button type="submit" aria-label="<?php esc_attr_e( 'Cari berita', 'sakral-media' ); ?>">
+				<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+					<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>
+				</svg>
+			</button>
+		</form>
+		<button class="sm-search-cancel" type="button" aria-label="<?php esc_attr_e( 'Batalkan pencarian', 'sakral-media' ); ?>">
+			<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+				<path d="m7 7 10 10M17 7 7 17"/>
+			</svg>
+		</button>
+	</div>
 	<div class="sm-public-nav-inner" id="sm-public-menu">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" <?php if ( is_front_page() || is_home() ) { echo 'aria-current="page"'; } ?>><?php esc_html_e( 'Beranda', 'sakral-media' ); ?></a>
 		<?php

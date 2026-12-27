@@ -17,6 +17,7 @@ function sakral_media_core_register_team_post_type() {
 				'featured_image' => __( 'Foto Profil', 'sakral-media-core' ),
 			),
 			'public'       => true,
+			'exclude_from_search' => true,
 			'show_in_rest' => true,
 			'has_archive'  => 'tim-redaksi',
 			'rewrite'      => array( 'slug' => 'tim-redaksi', 'with_front' => false ),
