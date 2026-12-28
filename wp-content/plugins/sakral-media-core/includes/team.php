@@ -41,20 +41,57 @@ function sakral_media_core_add_team_profile_metabox() {
 }
 add_action( 'add_meta_boxes_sakral_member', 'sakral_media_core_add_team_profile_metabox' );
 
+/** Muat pemilih media hanya pada editor anggota redaksi. */
+function sakral_media_core_enqueue_team_profile_media( $hook_suffix ) {
+	$screen = get_current_screen();
+	if ( ! $screen || 'sakral_member' !== $screen->post_type || ! in_array( $hook_suffix, array( 'post.php', 'post-new.php' ), true ) || ! current_user_can( 'upload_files' ) ) {
+		return;
+	}
+
+	$plugin_file = dirname( __DIR__ ) . '/sakralmedia.php';
+	$script_path = dirname( __DIR__ ) . '/assets/team-profile-media.js';
+	wp_enqueue_media();
+	wp_enqueue_script(
+		'sakral-media-team-profile-media',
+		plugins_url( 'assets/team-profile-media.js', $plugin_file ),
+		array( 'jquery' ),
+		(string) filemtime( $script_path ),
+		true
+	);
+}
+add_action( 'admin_enqueue_scripts', 'sakral_media_core_enqueue_team_profile_media' );
+
 /** Tampilkan kolom profil dengan perlindungan nonce dan izin edit. */
 function sakral_media_core_render_team_profile_metabox( $post ) {
 	wp_nonce_field( 'sakral_media_save_team_profile', 'sakral_media_team_profile_nonce' );
 	$role     = get_post_meta( $post->ID, '_sakral_media_member_role', true );
 	$location = get_post_meta( $post->ID, '_sakral_media_member_location', true );
 	$whatsapp = get_post_meta( $post->ID, '_sakral_media_member_whatsapp', true );
+	$photo_id = get_post_thumbnail_id( $post->ID );
 	?>
+	<div class="sakral-media-team-photo">
+		<strong><?php esc_html_e( 'Foto Profil', 'sakral-media-core' ); ?></strong>
+		<div id="sakral-media-team-photo-preview" style="margin:8px 0;">
+			<?php if ( $photo_id && wp_attachment_is_image( $photo_id ) ) : ?>
+				<?php echo wp_get_attachment_image( $photo_id, 'thumbnail', false, array( 'style' => 'display:block;max-width:180px;height:auto;' ) ); ?>
+			<?php else : ?>
+				<p class="description"><?php esc_html_e( 'Belum ada foto profil.', 'sakral-media-core' ); ?></p>
+			<?php endif; ?>
+		</div>
+		<?php if ( current_user_can( 'upload_files' ) ) : ?>
+			<input id="sakral-media-team-photo-id" name="sakral_media_member_photo_id" type="hidden" value="<?php echo esc_attr( $photo_id ); ?>">
+			<button class="button" id="sakral-media-team-photo-select" type="button"><?php echo $photo_id ? esc_html__( 'Ubah Foto', 'sakral-media-core' ) : esc_html__( 'Pilih Foto', 'sakral-media-core' ); ?></button>
+			<button class="button" id="sakral-media-team-photo-remove" type="button" <?php disabled( ! $photo_id ); ?>><?php esc_html_e( 'Hapus Foto', 'sakral-media-core' ); ?></button>
+		<?php else : ?>
+			<p class="description"><?php esc_html_e( 'Akun ini tidak memiliki izin untuk mengunggah foto.', 'sakral-media-core' ); ?></p>
+		<?php endif; ?>
+	</div>
 	<p><label for="sakral-media-member-role"><strong><?php esc_html_e( 'Jabatan', 'sakral-media-core' ); ?></strong></label><br>
 	<input class="widefat" id="sakral-media-member-role" name="sakral_media_member_role" type="text" value="<?php echo esc_attr( $role ); ?>" placeholder="<?php esc_attr_e( 'Contoh: Kepala Tim Redaksi', 'sakral-media-core' ); ?>"></p>
 	<p><label for="sakral-media-member-location"><strong><?php esc_html_e( 'Alamat atau wilayah', 'sakral-media-core' ); ?></strong></label><br>
 	<input class="widefat" id="sakral-media-member-location" name="sakral_media_member_location" type="text" value="<?php echo esc_attr( $location ); ?>" placeholder="<?php esc_attr_e( 'Kota atau alamat kerja', 'sakral-media-core' ); ?>"></p>
 	<p><label for="sakral-media-member-whatsapp"><strong><?php esc_html_e( 'Nomor WhatsApp', 'sakral-media-core' ); ?></strong></label><br>
 	<input class="widefat" id="sakral-media-member-whatsapp" name="sakral_media_member_whatsapp" type="tel" value="<?php echo esc_attr( $whatsapp ); ?>" placeholder="+62"></p>
-	<p class="description"><?php esc_html_e( 'Pilih foto melalui panel Foto Profil di editor WordPress.', 'sakral-media-core' ); ?></p>
 	<?php
 }
 
@@ -76,6 +113,14 @@ function sakral_media_core_save_team_profile( $post_id ) {
 			delete_post_meta( $post_id, $key );
 		} else {
 			update_post_meta( $post_id, $key, $value );
+		}
+	}
+	if ( isset( $_POST['sakral_media_member_photo_id'] ) && current_user_can( 'upload_files' ) ) {
+		$photo_id = absint( wp_unslash( $_POST['sakral_media_member_photo_id'] ) );
+		if ( ! $photo_id ) {
+			delete_post_thumbnail( $post_id );
+		} elseif ( wp_attachment_is_image( $photo_id ) ) {
+			set_post_thumbnail( $post_id, $photo_id );
 		}
 	}
 }

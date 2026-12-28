@@ -56,7 +56,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="sm-public-nav-inner" id="sm-public-menu">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" <?php if ( is_front_page() || is_home() ) { echo 'aria-current="page"'; } ?>><?php esc_html_e( 'Beranda', 'sakral-media' ); ?></a>
 		<?php
-		$channels = array( 'daerah' => 'Daerah', 'pemerintahan' => 'Pemerintahan', 'hukum' => 'Hukum', 'ekonomi' => 'Ekonomi', 'pendidikan' => 'Pendidikan', 'olahraga' => 'Olahraga', 'budaya' => 'Budaya' );
+		$channels = array( 'daerah' => 'Daerah', 'pemerintahan' => 'Pemerintahan', 'hukum' => 'Hukum', 'ekonomi' => 'Ekonomi', 'pendidikan' => 'Pendidikan', 'olahraga' => 'Olahraga', 'budaya' => 'Budaya', 'teknologi' => 'Teknologi' );
 		foreach ( $channels as $slug => $label ) :
 			$term = get_term_by( 'slug', $slug, 'category' );
 			$link = $term ? get_category_link( $term->term_id ) : add_query_arg( 'category_name', $slug, home_url( '/' ) );

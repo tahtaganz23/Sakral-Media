@@ -548,7 +548,7 @@ body .site-footer { padding: 0; }
 @media (max-width: 760px) {
 	.sm-news-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
 	.sm-news-card { flex-direction: row; align-items: flex-start; }
-	.sm-news-card-image { width: 112px; flex: 0 0 112px; margin: 12px 0 12px 12px; border-radius: 4px; }
+	.sm-news-card-image { width: 112px; flex: 0 0 112px; margin: 12px 0 12px 12px; border-radius: 4px; aspect-ratio: 1 / 1; }
 	.sm-news-card-body { min-width: 0; gap: 4px; padding: 10px 12px; }
 	.sm-news-card h3 { font-size: 17px; }
 	.sm-news-card .sm-news-meta { font-size: 13px; }
